@@ -1,0 +1,303 @@
+:root {
+  --pozadi: #eef2f6;
+  --inkoust: #14213d;
+  --text: #2b3550;
+  --akcent: #f2b705;
+  --akcent-tmavy: #d99f00;
+  --bila: #ffffff;
+  --ohraniceni: #d5dce6;
+  --max-sirka: 1000px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--inkoust);
+}
+
+h1, h2, h3 {
+  color: var(--inkoust);
+  line-height: 1.2;
+  margin: 0 0 0.6em;
+}
+
+h1 { font-size: clamp(2rem, 5vw, 3.4rem); max-width: 18ch; }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+h3 { font-size: 1.15rem; }
+
+p { margin: 0 0 1em; max-width: 65ch; }
+
+a { color: inherit; }
+
+/* Hlavička */
+.hlavicka {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem clamp(1rem, 5vw, 3rem);
+  background: var(--bila);
+  border-bottom: 1px solid var(--ohraniceni);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--inkoust);
+  text-decoration: none;
+}
+
+.hlavicka nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.hlavicka nav a {
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.hlavicka nav a:hover {
+  color: var(--inkoust);
+  text-decoration: underline;
+  text-decoration-color: var(--akcent);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+
+/* Sekce */
+.uvod,
+.sekce {
+  max-width: var(--max-sirka);
+  margin: 0 auto;
+  padding: clamp(2.5rem, 8vw, 5rem) clamp(1rem, 5vw, 2rem);
+}
+
+.uvod h1,
+.uvod p {
+  color: var(--bila);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+}
+
+.uvod p {
+  font-size: 1.2rem;
+}
+
+.sekce-tmava {
+  max-width: none;
+  background: rgba(20, 33, 61, 0.92);
+  color: #dfe5f0;
+}
+
+.sekce-tmava h2 {
+  color: var(--bila);
+}
+
+.sekce-tmava > * {
+  max-width: calc(var(--max-sirka) - 4rem);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Tlačítka */
+.tlacitko {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background: var(--akcent);
+  color: var(--inkoust);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.tlacitko:hover {
+  background: var(--akcent-tmavy);
+}
+
+:focus-visible {
+  outline: 3px solid var(--inkoust);
+  outline-offset: 3px;
+}
+
+/* Karty */
+.mrizka {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+
+.karta {
+  background: var(--bila);
+  border: 1px solid var(--ohraniceni);
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+
+.karta p {
+  margin: 0;
+}
+
+/* Kroky */
+.kroky {
+  padding-left: 1.5rem;
+}
+
+.kroky li {
+  margin-bottom: 1rem;
+  padding-left: 0.5rem;
+}
+
+.kroky strong {
+  color: var(--akcent);
+}
+
+/* Formulář */
+.formular {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 500px;
+  margin-top: 1.5rem;
+}
+
+.formular label {
+  font-weight: 600;
+  color: var(--inkoust);
+  margin-top: 0.5rem;
+}
+
+.formular input,
+.formular textarea {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  font: inherit;
+  color: var(--inkoust);
+  background: var(--bila);
+  border: 1px solid var(--ohraniceni);
+  border-radius: 6px;
+}
+
+.formular button {
+  justify-self: start;
+  margin-top: 1rem;
+}
+
+/* Patička */
+.patka {
+  background: var(--bila);
+  padding: 1.5rem clamp(1rem, 5vw, 3rem);
+  text-align: center;
+  font-size: 0.9rem;
+  border-top: 1px solid var(--ohraniceni);
+}
+
+.patka p {
+  margin: 0 auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* Přepínané pozadí: 7 obrázků, každý je vidět 0,5 s (celý cyklus 3,5 s) */
+.pozadi {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--inkoust);
+}
+
+.pozadi::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 15, 30, 0.45);
+}
+
+.pozadi div {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  animation: pozadi-zmena 3.5s step-end infinite;
+}
+
+.pozadi div:nth-child(1) { animation-delay: 0s; }
+.pozadi div:nth-child(2) { animation-delay: 0.5s; }
+.pozadi div:nth-child(3) { animation-delay: 1s; }
+.pozadi div:nth-child(4) { animation-delay: 1.5s; }
+.pozadi div:nth-child(5) { animation-delay: 2s; }
+.pozadi div:nth-child(6) { animation-delay: 2.5s; }
+.pozadi div:nth-child(7) { animation-delay: 3s; }
+
+@keyframes pozadi-zmena {
+  0%      { opacity: 1; }
+  14.285% { opacity: 0; }
+  100%    { opacity: 0; }
+}
+
+/* Kdo má v systému omezený pohyb, uvidí jen jeden statický obrázek */
+@media (prefers-reduced-motion: reduce) {
+  .pozadi div { animation: none; }
+  .pozadi div:first-child { opacity: 1; }
+}
+
+/* Sekce s obsahem dostanou světlý podklad kvůli čitelnosti */
+.sekce:not(.sekce-tmava) {
+  background: rgba(238, 242, 246, 0.95);
+  border-radius: 10px;
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+}
+
+/* Pomalé otáčení: stačí přidat třídu "toci-se" na libovolný prvek */
+.toci-se {
+  display: inline-block;
+  animation: toc 200s linear infinite;
+}
+
+@keyframes toc {
+  to { transform: rotate(720deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toci-se { animation: none; }
+}
+.video-rohu {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  width: 320px;
+  aspect-ratio: 16 / 9;
+  z-index: 20;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.video-rohu iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+@media (max-width: 600px) {
+  .video-rohu { width: 2200px; }
+}
